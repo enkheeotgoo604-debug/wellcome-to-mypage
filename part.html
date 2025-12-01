@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Арга хэмжээний мэдээлэл</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #f0f2f5;
+            --text: #222;
+            --card-bg: #fff;
+            --accent: #4A90E2;
+            --shadow: rgba(0,0,0,0.1);
+        }
+
+        /* Dark mode variables */
+        body.dark {
+            --bg: #121212;
+            --text: #f5f5f5;
+            --card-bg: #1e1e1e;
+            --accent: #6CA8FF;
+            --shadow: rgba(255,255,255,0.1);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+            transition: 0.3s ease;
+        }
+
+        /* Header */
+        .header {
+            background: url('https://images.unsplash.com/photo-1520350098998-4a3b4c7c3e6e?auto=format&fit=crop&w=1350&q=80') 
+                        center/cover no-repeat;
+            height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        /* Dark Mode Toggle */
+        .toggle-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(6px);
+            border: none;
+            padding: 10px 18px;
+            font-size: 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        body.dark .toggle-btn {
+            background: rgba(0,0,0,0.6);
+            color: white;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: -60px auto 40px;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            box-shadow: 0 10px 20px var(--shadow);
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 25px var(--shadow);
+        }
+
+        h2 {
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* Responsive YouTube Video */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+        }
+        .video-container iframe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            border-radius: 10px;
+        }
+
+        /* Timeline */
+        .timeline {
+            border-left: 3px solid var(--accent);
+            margin-left: 20px;
+            padding-left: 20px;
+        }
+        .timeline-item {
+            margin-bottom: 20px;
+        }
+        .timeline-item h3 {
+            margin: 0 0 5px;
+        }
+        .timeline-item span {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Participants Card Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+        .person-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 6px 15px var(--shadow);
+        }
+        .person-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        .person-card h4 {
+            margin: 5px 0 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <button class="toggle-btn" onclick="toggleDarkMode()">🌙 / 🌞</button>
+        <h1>Арга хэмжээний мэдээлэл</h1>
+    </div>
+
+    <div class="container">
+
+        <!-- Видео -->
+        <div class="card">
+            <h2>🎥 Видео бичлэг</h2>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/ScMzIvxBSi4" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <!-- Timeline Хөтөлбөр -->
+        <div class="card">
+            <h2>📌 Хөтөлбөр (Timeline)</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Нээлт</h3>
+                    <span>09:00</span>
+                </div>
+                <div class="timeline-item">
+                    <h3>Илтгэл 1</h3>
+                    <span>09:30</span>
+                </div>
+                <div class="timeline-item">
+                    <h3>Илтгэл 2</h3>
+                    <span>10:15</span>
+                </div>
+                <div class="timeline-item">
+                    <h3>Хэлэлцүүлэг</h3>
+                    <span>11:00</span>
+                </div>
+                <div class="timeline-item">
+                    <h3>Хаалт</h3>
+                    <span>12:00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Зурган карт хэлбэртэй оролцогчид -->
+        <div class="card">
+            <h2>👤 Оролцогчдын нэрс</h2>
+            <div class="grid">
+                <div class="person-card">
+                    <img src="https://via.placeholder.com/300x200" alt="">
+                    <h4>Б. Бат-Эрдэнэ</h4>
+                </div>
+                <div class="person-card">
+                    <img src="https://via.placeholder.com/300x200" alt="">
+                    <h4>Ж. Мөнх-Оргил</h4>
+                </div>
+                <div class="person-card">
+                    <img src="https://via.placeholder.com/300x200" alt="">
+                    <h4>Ц. Сарангэрэл</h4>
+                </div>
+                <div class="person-card">
+                    <img src="https://via.placeholder.com/300x200" alt="">
+                    <h4>Д. Энхзул</h4>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+<script>
+function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
